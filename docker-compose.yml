@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  memgraph:
+    image: memgraph/memgraph:latest
+    container_name: memgraph_bench
+    ports:
+      - "7687:7687"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 256M
+
+  falkordb:
+    image: falkordb/falkordb:latest
+    container_name: falkordb_bench
+    ports:
+      - "6379:6379"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 256M
